@@ -468,43 +468,58 @@ python test_notifications.py
 
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B192C,50:0E7958,100:F1BA33&height=100&section=header&text=&fontSize=0" width="100%" />
+
 <p align="center">
-  <b>The engineering and product team behind GovAid Sikkim</b>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=F1BA33&center=true&vCenter=true&multiline=true&repeat=true&width=500&height=50&lines=The+Team+Behind+GovAid+Sikkim" alt="Typing SVG" />
 </p>
 
+<!-- ─── Contributor Cards ─── -->
 <table>
   <tbody>
     <tr>
       <td align="center" width="33.33%" valign="top">
         <br />
         <a href="https://github.com/how-vaibhav" target="_blank">
-          <img src="https://github.com/how-vaibhav.png?size=140" width="110" height="110" alt="Vaibhav Tiwari" style="border-radius: 50%;" />
+          <img src="https://github.com/how-vaibhav.png?size=160" width="120" height="120" alt="Vaibhav Tiwari" style="border-radius: 50%; border: 3px solid #F1BA33;" />
         </a>
         <br /><br />
         <a href="https://github.com/how-vaibhav">
-          <b>Vaibhav Tiwari</b>
+          <img src="https://img.shields.io/badge/Vaibhav_Tiwari-0B192C?style=for-the-badge&logo=github&logoColor=F1BA33" alt="Vaibhav Tiwari" />
+        </a>
+        <br />
+        <a href="https://github.com/how-vaibhav">
+          <img src="https://img.shields.io/github/followers/how-vaibhav?label=Follow&style=social" alt="GitHub followers" />
         </a>
         <br /><br />
       </td>
       <td align="center" width="33.33%" valign="top">
         <br />
         <a href="https://github.com/Akshat774" target="_blank">
-          <img src="https://github.com/Akshat774.png?size=140" width="110" height="110" alt="Akshat Agarwal" style="border-radius: 50%;" />
+          <img src="https://github.com/Akshat774.png?size=160" width="120" height="120" alt="Akshat Agarwal" style="border-radius: 50%; border: 3px solid #0E7958;" />
         </a>
         <br /><br />
         <a href="https://github.com/Akshat774">
-          <b>Akshat Agarwal</b>
+          <img src="https://img.shields.io/badge/Akshat_Agarwal-0B192C?style=for-the-badge&logo=github&logoColor=0E7958" alt="Akshat Agarwal" />
+        </a>
+        <br />
+        <a href="https://github.com/Akshat774">
+          <img src="https://img.shields.io/github/followers/Akshat774?label=Follow&style=social" alt="GitHub followers" />
         </a>
         <br /><br />
       </td>
       <td align="center" width="33.33%" valign="top">
         <br />
         <a href="https://github.com/SkylerOnRadio" target="_blank">
-          <img src="https://github.com/SkylerOnRadio.png?size=140" width="110" height="110" alt="Abhigya Dulal" style="border-radius: 50%;" />
+          <img src="https://github.com/SkylerOnRadio.png?size=160" width="120" height="120" alt="Abhigya Dulal" style="border-radius: 50%; border: 3px solid #3B82F6;" />
         </a>
         <br /><br />
         <a href="https://github.com/SkylerOnRadio">
-          <b>Abhigya Dulal</b>
+          <img src="https://img.shields.io/badge/Abhigya_Dulal-0B192C?style=for-the-badge&logo=github&logoColor=3B82F6" alt="Abhigya Dulal" />
+        </a>
+        <br />
+        <a href="https://github.com/SkylerOnRadio">
+          <img src="https://img.shields.io/github/followers/SkylerOnRadio?label=Follow&style=social" alt="GitHub followers" />
         </a>
         <br /><br />
       </td>
@@ -512,6 +527,30 @@ python test_notifications.py
   </tbody>
 </table>
 
+<!-- ─── Contribution Activity Graph ─── -->
+<br />
+<p align="center">
+  <a href="https://github.com/how-vaibhav/GovScheme/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=how-vaibhav/GovScheme&columns=3&anon=0" alt="Contributors" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/how-vaibhav/GovScheme/graphs/contributors">
+    <img src="https://img.shields.io/github/contributors/how-vaibhav/GovScheme?style=for-the-badge&color=0E7958&labelColor=0B192C&logo=github&logoColor=F1BA33" alt="Contributors Count" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/how-vaibhav/GovScheme/commits">
+    <img src="https://img.shields.io/github/commit-activity/m/how-vaibhav/GovScheme?style=for-the-badge&color=F1BA33&labelColor=0B192C&logo=git&logoColor=white" alt="Commit Activity" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/how-vaibhav/GovScheme/graphs/commit-activity">
+    <img src="https://img.shields.io/github/last-commit/how-vaibhav/GovScheme?style=for-the-badge&color=3B82F6&labelColor=0B192C&logo=github&logoColor=white" alt="Last Commit" />
+  </a>
+</p>
+
+<!-- ─── Call to Action ─── -->
+<br />
 <p align="center">
   <a href="https://github.com/how-vaibhav/GovScheme/graphs/contributors">
     <img src="https://img.shields.io/badge/Contributions-Welcome-092E20?style=for-the-badge&logo=github&logoColor=white" alt="Contributions Welcome" />
@@ -520,7 +559,13 @@ python test_notifications.py
   <a href="https://github.com/how-vaibhav/GovScheme/stargazers">
     <img src="https://img.shields.io/badge/Support_Project-Star_%E2%98%85-F1BA33?style=for-the-badge&logo=github&logoColor=0B192C" alt="Star on GitHub" />
   </a>
+  &nbsp;
+  <a href="https://github.com/how-vaibhav/GovScheme/issues">
+    <img src="https://img.shields.io/badge/Report_Issue-Bug_%F0%9F%90%9B-EF4444?style=for-the-badge&logo=github&logoColor=white" alt="Report Issue" />
+  </a>
 </p>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F1BA33,50:0E7958,100:0B192C&height=80&section=footer&text=&fontSize=0" width="100%" />
 
 </div>
 
