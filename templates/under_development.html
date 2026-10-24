@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Under Development — GovAid | Government of Sikkim</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+
+  <style>
+    :root {
+      --sikkim-navy: #0B192C;
+      --sikkim-blue: #1E3E62;
+      --sikkim-gold: #F1BA33;
+      --sikkim-amber: #E29578;
+      --sikkim-emerald: #0E7958;
+      --sikkim-cream: #FAF9F6;
+      --sikkim-frost: rgba(255, 255, 255, 0.08);
+      --sikkim-border: rgba(241, 186, 51, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at top, #11263F 0%, #081220 50%, #040912 100%);
+      color: #F1F5F9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Mountain Dawn Glow */
+    .ambient-glow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(241, 186, 51, 0.12) 0%, rgba(14, 121, 88, 0.08) 35%, transparent 70%);
+      pointer-events: none;
+      filter: blur(60px);
+      z-index: 0;
+    }
+
+    /* Traditional Tibetan / Sikkim Cloud & Geometry Pattern in BG */
+    .cultural-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(241, 186, 51, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header Nav */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      background: rgba(11, 25, 44, 0.6);
+    }
+
+    .emblem-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+    }
+
+    .emblem-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(241, 186, 51, 0.2), rgba(14, 121, 88, 0.3));
+      border: 1.5px solid var(--sikkim-gold);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(241, 186, 51, 0.25);
+    }
+
+    .emblem-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #F8FAFC;
+    }
+
+    .emblem-text p {
+      font-size: 0.75rem;
+      color: var(--sikkim-gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .state-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(14, 121, 88, 0.25);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .state-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10B981;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(15, 30, 52, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--sikkim-border);
+      border-radius: 24px;
+      padding: 3.5rem 2.5rem 3rem;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 40px rgba(241, 186, 51, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Golden Arch Accent at top of card */
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--sikkim-gold), transparent);
+    }
+
+    /* Kanchenjunga Silhouette Artwork */
+    .kanchenjunga-artwork {
+      width: 100%;
+      max-width: 380px;
+      height: 140px;
+      margin: 0 auto 1.75rem;
+      filter: drop-shadow(0 10px 20px rgba(241, 186, 51, 0.15));
+    }
+
+    .kanchenjunga-artwork svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Auspicious Tibetan / Sikkim Motif Ribbon */
+    .cultural-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--sikkim-gold);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      padding: 0.35rem 1rem;
+      background: rgba(241, 186, 51, 0.1);
+      border: 1px solid rgba(241, 186, 51, 0.25);
+      border-radius: 9999px;
+    }
+
+    .cultural-ribbon i {
+      font-size: 0.875rem;
+    }
+
+    /* Minimalist Primary Title */
+    h2.title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    h2.title .highlight {
+      background: linear-gradient(135deg, #FFE89E 0%, #F1BA33 50%, #E29578 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Minimal written description */
+    p.subtitle {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #CBD5E1;
+      max-width: 520px;
+      margin: 0 auto 2.25rem;
+    }
+
+    /* Action Buttons */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.875rem 1.75rem;
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+      background: linear-gradient(135deg, #F1BA33 0%, #D4AF37 100%);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.875rem 1.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Cultural Crest Motif Card Footer */
+    .cultural-footer-note {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      color: #94A3B8;
+      font-size: 0.8125rem;
+    }
+
+    .cultural-footer-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8125rem;
+      color: #64748B;
+      background: rgba(7, 15, 27, 0.8);
+    }
+
+    footer a {
+      color: var(--sikkim-gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 2.5rem 1.5rem 2rem;
+      }
+      .button-group {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="cultural-bg-pattern"></div>
+
+  <!-- Header -->
+  <header>
+    <a href="/" class="emblem-lockup" title="Return to GovAid Portal">
+      <div class="emblem-icon">
+        <!-- Sacred Lotus / Wheel Geometry -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1BA33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a7 7 0 0 0 0 14 7 7 0 0 0 0-14z"></path>
+          <path d="M12 8v8"></path>
+          <path d="M8 12h8"></path>
+        </svg>
+      </div>
+      <div class="emblem-text">
+        <h1>GovAid</h1>
+        <p>सिक्किम सरकार • Govt. of Sikkim</p>
+      </div>
+    </a>
+
+    <div class="state-badge">
+      <span class="pulse-dot"></span>
+      <span>Official Welfare Portal</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="hero-card">
+      <!-- Cultural Kanchenjunga Five Sacred Peaks Vector -->
+      <div class="kanchenjunga-artwork" aria-hidden="true">
+        <svg viewBox="0 0 400 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="peakSun" x1="200" y1="0" x2="200" y2="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE082" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#0B192C" stop-opacity="0.1" />
+            </linearGradient>
+            <linearGradient id="glowBehind" x1="200" y1="10" x2="200" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F1BA33" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#1E3E62" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Radiant Sun behind Main Ridge -->
+          <circle cx="200" cy="50" r="38" fill="url(#glowBehind)" />
+          <!-- Far Background Range -->
+          <polygon points="50,130 110,65 160,130" fill="rgba(241, 186, 51, 0.15)" />
+          <polygon points="240,130 290,65 350,130" fill="rgba(241, 186, 51, 0.15)" />
+          <!-- Sacred Kangchenjunga Massif: Central & Companion Peaks -->
+          <polygon points="80,140 150,42 220,140" fill="url(#peakSun)" />
+          <polygon points="180,140 250,48 320,140" fill="url(#peakSun)" />
+          <polygon points="120,140 200,20 280,140" fill="url(#peakSun)" stroke="#F1BA33" stroke-width="1.2" />
+          <!-- Snowcap Highlights -->
+          <polygon points="190,38 200,20 210,38 205,34 200,37 195,33" fill="#FFFFFF" opacity="0.95" />
+          <polygon points="142,56 150,42 158,56 154,52 150,55 146,51" fill="#FFFFFF" opacity="0.85" />
+          <polygon points="242,60 250,48 258,60 254,57 250,59 246,55" fill="#FFFFFF" opacity="0.85" />
+          <!-- Mountain Baseline Wave / River Teesta Accent -->
+          <path d="M20,135 Q100,120 200,135 T380,135" stroke="rgba(241, 186, 51, 0.4)" stroke-width="1.5" fill="none" />
+        </svg>
+      </div>
+
+      <!-- Sikkim Emblem Ribbon -->
+      <div class="cultural-ribbon">
+        <i class="fas fa-mountain-sun"></i>
+        <span>Kham-sum-wangdue • Sikkim Portal</span>
+      </div>
+
+      <!-- Minimal, clear headline -->
+      <h2 class="title">
+        Stay Tuned: <span class="highlight">This Feature is Under Development</span>
+      </h2>
+
+      <!-- Minimal written text as requested -->
+      <p class="subtitle">
+        We are actively engineering this service for the citizens of Sikkim. Enhancements are currently in progress.
+      </p>
+
+      <!-- Action buttons -->
+      <div class="button-group">
+        <a href="/" class="btn-primary" id="btn-return-home">
+          <i class="fas fa-home"></i>
+          <span>Return to Homepage</span>
+        </a>
+        <a href="/schemes/" class="btn-secondary" id="btn-browse-schemes">
+          <i class="fas fa-th-list"></i>
+          <span>Browse Available Schemes</span>
+        </a>
+      </div>
+
+      <!-- Cultural Footer Note -->
+      <div class="cultural-footer-note">
+        <span><i class="fas fa-shield-alt text-emerald-400"></i> Sikkim State Data Centre</span>
+        <span>•</span>
+        <span><i class="fas fa-phone-alt text-amber-400"></i> Citizen Helpdesk: 1800-345-3222</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      © 2026 Government of Sikkim • Information Technology Department
+    </div>
+    <div>
+      <a href="/faq/">Help & FAQ</a> • <a href="/transparency/">Transparency Portal</a>
+    </div>
+  </footer>
+</body>
+</html>

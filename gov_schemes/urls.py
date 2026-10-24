@@ -24,6 +24,13 @@ urlpatterns = [
     path('', include('schemesapp.urls'))
 ]
 
+# Custom error handlers for production (DEBUG=False)
+handler404 = 'schemesapp.views.custom_404_view'
+handler500 = 'schemesapp.views.custom_500_view'
+handler403 = 'schemesapp.views.custom_403_view'
+handler400 = 'schemesapp.views.custom_400_view'
+
 # Serve static files during development (DEBUG=True)
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.BASE_DIR / 'static')
+

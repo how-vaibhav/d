@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>500 — Server Error | GovAid Government of Sikkim</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+
+  <style>
+    :root {
+      --sikkim-navy: #0B192C;
+      --sikkim-gold: #F1BA33;
+      --sikkim-emerald: #0E7958;
+      --sikkim-border: rgba(241, 186, 51, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at top, #14213d 0%, #081220 50%, #030712 100%);
+      color: #F1F5F9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.08) 0%, rgba(241, 186, 51, 0.08) 40%, transparent 70%);
+      pointer-events: none;
+      filter: blur(60px);
+      z-index: 0;
+    }
+
+    .cultural-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(241, 186, 51, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      background: rgba(11, 25, 44, 0.6);
+    }
+
+    .emblem-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+    }
+
+    .emblem-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(241, 186, 51, 0.2), rgba(14, 121, 88, 0.3));
+      border: 1.5px solid var(--sikkim-gold);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(241, 186, 51, 0.25);
+    }
+
+    .emblem-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #F8FAFC;
+    }
+
+    .emblem-text p {
+      font-size: 0.75rem;
+      color: var(--sikkim-gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .state-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-card {
+      max-width: 660px;
+      width: 100%;
+      background: rgba(15, 30, 52, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--sikkim-border);
+      border-radius: 24px;
+      padding: 3.5rem 2.5rem 3rem;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 40px rgba(241, 186, 51, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #F1BA33, transparent);
+    }
+
+    .kanchenjunga-artwork {
+      width: 100%;
+      max-width: 360px;
+      height: 120px;
+      margin: 0 auto 1.5rem;
+      filter: drop-shadow(0 10px 20px rgba(241, 186, 51, 0.15));
+    }
+
+    .error-code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--sikkim-gold);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      padding: 0.35rem 1rem;
+      background: rgba(241, 186, 51, 0.1);
+      border: 1px solid rgba(241, 186, 51, 0.3);
+      border-radius: 9999px;
+    }
+
+    h2.title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+
+    h2.title .highlight {
+      background: linear-gradient(135deg, #FFE89E 0%, #F1BA33 60%, #E29578 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #CBD5E1;
+      max-width: 500px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.875rem 1.75rem;
+      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+      background: linear-gradient(135deg, #F1BA33 0%, #D4AF37 100%);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.875rem 1.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .cultural-footer-note {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      color: #94A3B8;
+      font-size: 0.8125rem;
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8125rem;
+      color: #64748B;
+      background: rgba(7, 15, 27, 0.8);
+    }
+
+    footer a {
+      color: var(--sikkim-gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card { padding: 2.5rem 1.5rem 2rem; }
+      .button-group { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="cultural-bg-pattern"></div>
+
+  <header>
+    <a href="/" class="emblem-lockup" title="Return to GovAid Portal">
+      <div class="emblem-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F1BA33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a7 7 0 0 0 0 14 7 7 0 0 0 0-14z"></path>
+          <path d="M12 8v8"></path>
+          <path d="M8 12h8"></path>
+        </svg>
+      </div>
+      <div class="emblem-text">
+        <h1>GovAid</h1>
+        <p>सिक्किम सरकार • Govt. of Sikkim</p>
+      </div>
+    </a>
+
+    <div class="state-badge">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>Incident Logged</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-card">
+      <div class="kanchenjunga-artwork" aria-hidden="true">
+        <svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="peakSun500" x1="200" y1="0" x2="200" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE082" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#0B192C" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+          <polygon points="50,110 110,55 160,110" fill="rgba(241, 186, 51, 0.15)" />
+          <polygon points="240,110 290,55 350,110" fill="rgba(241, 186, 51, 0.15)" />
+          <polygon points="80,120 150,35 220,120" fill="url(#peakSun500)" />
+          <polygon points="180,120 250,40 320,120" fill="url(#peakSun500)" />
+          <polygon points="120,120 200,15 280,120" fill="url(#peakSun500)" stroke="#F1BA33" stroke-width="1.2" />
+          <polygon points="190,32 200,15 210,32 205,28 200,31 195,27" fill="#FFFFFF" opacity="0.95" />
+        </svg>
+      </div>
+
+      <div class="error-code-badge">
+        <i class="fas fa-server"></i>
+        <span>HTTP 500 • Server Error</span>
+      </div>
+
+      <h2 class="title">
+        Service <span class="highlight">Temporarily Unavailable</span>
+      </h2>
+
+      <p class="subtitle">
+        We are actively resolving this issue. Please return to the portal homepage or browse available welfare schemes.
+      </p>
+
+      <div class="button-group">
+        <a href="/" class="btn-primary" id="btn-return-home-500">
+          <i class="fas fa-home"></i>
+          <span>Return to Homepage</span>
+        </a>
+        <a href="/schemes/" class="btn-secondary" id="btn-browse-schemes-500">
+          <i class="fas fa-th-list"></i>
+          <span>Browse Schemes</span>
+        </a>
+      </div>
+
+      <div class="cultural-footer-note">
+        <span><i class="fas fa-shield-alt text-emerald-400"></i> Sikkim State Data Centre (SSDC)</span>
+        <span>•</span>
+        <span><i class="fas fa-phone-alt text-amber-400"></i> Citizen Helpdesk: 1800-345-3222</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      © 2026 Government of Sikkim • Information Technology Department
+    </div>
+    <div>
+      <a href="/">Home</a> • <a href="/faq/">Help & FAQ</a>
+    </div>
+  </footer>
+</body>
+</html>

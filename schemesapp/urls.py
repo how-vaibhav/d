@@ -13,8 +13,8 @@ urlpatterns = [
       path('feedbacks/respond/<int:feedback_id>/', views.reply_feedback, name="reply_feedback"),
       path("translate/", views.translate_page, name="translate_text"),
       path('schemes/', views.scheme_list, name='scheme_list'),
-      path('scheme/<slug:slug>/', views.scheme_detail_slug, name='scheme_detail_slug'),
       path('scheme/<int:pk>/', views.scheme_detail_redirect, name='scheme_detail'),  # 301 redirect to slug URL
+      path('scheme/<slug:slug>/', views.scheme_detail_slug, name='scheme_detail_slug'),
 
       path('schemeadd/', views.scheme_input, name='add_scheme'),
       path('userdetails/', views.user_detail_input, name='user_detail'),
@@ -49,6 +49,7 @@ urlpatterns = [
       path('faq/', views.faq, name='faq'),
       path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
       path('terms-of-service/', views.terms_of_service, name='terms_of_service'),
+      path('under-development/', views.under_development, name='under_development'),
       
       # SEO & Crawlers
       path('robots.txt', views.robots_txt, name='robots_txt'),

@@ -194,7 +194,7 @@ def logout_view(request):
     return redirect('home')
 
 def is_employee(user):
-    return user.groups.filter(name='Employee').exists()
+    return user.is_superuser or user.groups.filter(name='Employee').exists()
 
 def is_superuser(user):
     return user.is_superuser
@@ -824,10 +824,15 @@ def notification_center(request):
         messages.success(request, 'All notifications marked as read')
         return redirect('notification_center')
     
+    total_count = Notification.objects.filter(user=request.user).count()
+    unread_count = Notification.objects.filter(user=request.user, is_read=False).count()
+    read_count = max(0, total_count - unread_count)
+
     context = {
         'notifications': notifications,
-        'total_notifications': Notification.objects.filter(user=request.user).count(),
-        'unread_count': Notification.objects.filter(user=request.user, is_read=False).count(),
+        'total_notifications': total_count,
+        'unread_count': unread_count,
+        'read_count': read_count,
         'filter_type': filter_type,
     }
     return render(request, 'notifications.html', context)
@@ -1006,4 +1011,36 @@ def opensearch_xml(request):
     response = HttpResponse(xml_content, content_type="application/opensearchdescription+xml; charset=utf-8")
     response['Cache-Control'] = 'public, max-age=86400'
     return response
+
+
+def under_development(request):
+    """Dedicated feature under development page with cultural Sikkim government design."""
+    return render(request, 'under_development.html')
+
+
+def custom_404_view(request, exception=None):
+    """Custom 404 page with Sikkim cultural design."""
+    return render(request, '404.html', status=404)
+
+
+def custom_500_view(request):
+    """Custom 500 error page with resilient Sikkim cultural design, isolated from request context."""
+    from django.template.loader import render_to_string
+    from django.http import HttpResponseServerError
+    try:
+        content = render_to_string('500.html')
+        return HttpResponseServerError(content)
+    except Exception:
+        return HttpResponseServerError("<!DOCTYPE html><html><head><title>500 - Government of Sikkim</title></head><body style='font-family:sans-serif;text-align:center;padding:5rem;background:#0B192C;color:#fff;'><h1>500 • Server Error</h1><p>Government of Sikkim Portal — Please return to <a href='/' style='color:#F1BA33;'>Homepage</a>.</p></body></html>")
+
+
+def custom_403_view(request, exception=None):
+    """Custom 403 forbidden page with Sikkim cultural design."""
+    return render(request, '403.html', status=403)
+
+
+def custom_400_view(request, exception=None):
+    """Custom 400 bad request page."""
+    return render(request, '404.html', status=400)
+
 

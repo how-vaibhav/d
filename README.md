@@ -1,8 +1,6 @@
 <div align="center">
 
-# GovAid
-
-### Government Schemes Portal — Sikkim
+<img src="GovAid_%20Sikkim%20Schemes%20Portal.png" alt="GovAid — Sikkim Schemes Portal" width="100%" />
 
 **Empowering citizens with seamless, secure access to government welfare schemes**
 
