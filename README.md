@@ -38,7 +38,7 @@
 - [Quality Assurance](#quality-assurance)
 - [Troubleshooting](#troubleshooting)
 - [Production Checklist](#production-checklist)
-- [Authors](#authors)
+- [Authors & Core Team](#authors--core-team)
 - [License](#license)
 
 ---
@@ -464,11 +464,65 @@ python test_notifications.py
 
 ---
 
-## Authors
+## Authors & Core Team
 
-- **Vaibhav Tiwari** — [@how-vaibhav](https://github.com/how-vaibhav)
-- **Akshat Agarwal** — [@Akshat774](https://github.com/Akshat774)
-- **Abhigya Dulal** — [@SkylerOnRadio](https://github.com/SkylerOnRadio)
+<div align="center">
+
+<p align="center">
+  <b>The engineering and product team behind GovAid Sikkim</b>
+</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td align="center" width="33.33%" valign="top">
+        <br />
+        <a href="https://github.com/how-vaibhav" target="_blank">
+          <img src="https://github.com/how-vaibhav.png?size=140" width="110" height="110" alt="Vaibhav Tiwari" style="border-radius: 50%;" />
+        </a>
+        <br /><br />
+        <a href="https://github.com/how-vaibhav">
+          <b>Vaibhav Tiwari</b>
+        </a>
+        <br /><br />
+      </td>
+      <td align="center" width="33.33%" valign="top">
+        <br />
+        <a href="https://github.com/Akshat774" target="_blank">
+          <img src="https://github.com/Akshat774.png?size=140" width="110" height="110" alt="Akshat Agarwal" style="border-radius: 50%;" />
+        </a>
+        <br /><br />
+        <a href="https://github.com/Akshat774">
+          <b>Akshat Agarwal</b>
+        </a>
+        <br /><br />
+      </td>
+      <td align="center" width="33.33%" valign="top">
+        <br />
+        <a href="https://github.com/SkylerOnRadio" target="_blank">
+          <img src="https://github.com/SkylerOnRadio.png?size=140" width="110" height="110" alt="Abhigya Dulal" style="border-radius: 50%;" />
+        </a>
+        <br /><br />
+        <a href="https://github.com/SkylerOnRadio">
+          <b>Abhigya Dulal</b>
+        </a>
+        <br /><br />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center">
+  <a href="https://github.com/how-vaibhav/GovScheme/graphs/contributors">
+    <img src="https://img.shields.io/badge/Contributions-Welcome-092E20?style=for-the-badge&logo=github&logoColor=white" alt="Contributions Welcome" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/how-vaibhav/GovScheme/stargazers">
+    <img src="https://img.shields.io/badge/Support_Project-Star_%E2%98%85-F1BA33?style=for-the-badge&logo=github&logoColor=0B192C" alt="Star on GitHub" />
+  </a>
+</p>
+
+</div>
 
 ---
 
