@@ -470,9 +470,7 @@ python test_notifications.py
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B192C,50:0E7958,100:F1BA33&height=100&section=header&text=&fontSize=0" width="100%" />
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=F1BA33&center=true&vCenter=true&multiline=true&repeat=true&width=500&height=50&lines=The+Team+Behind+GovAid+Sikkim" alt="Typing SVG" />
-</p>
+
 
 <!-- ─── Contributor Cards ─── -->
 <table>
@@ -527,27 +525,7 @@ python test_notifications.py
   </tbody>
 </table>
 
-<!-- ─── Contribution Activity Graph ─── -->
-<br />
-<p align="center">
-  <a href="https://github.com/how-vaibhav/GovScheme/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=how-vaibhav/GovScheme&columns=3&anon=0" alt="Contributors" />
-  </a>
-</p>
 
-<p align="center">
-  <a href="https://github.com/how-vaibhav/GovScheme/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/how-vaibhav/GovScheme?style=for-the-badge&color=0E7958&labelColor=0B192C&logo=github&logoColor=F1BA33" alt="Contributors Count" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/how-vaibhav/GovScheme/commits">
-    <img src="https://img.shields.io/github/commit-activity/m/how-vaibhav/GovScheme?style=for-the-badge&color=F1BA33&labelColor=0B192C&logo=git&logoColor=white" alt="Commit Activity" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/how-vaibhav/GovScheme/graphs/commit-activity">
-    <img src="https://img.shields.io/github/last-commit/how-vaibhav/GovScheme?style=for-the-badge&color=3B82F6&labelColor=0B192C&logo=github&logoColor=white" alt="Last Commit" />
-  </a>
-</p>
 
 <!-- ─── Call to Action ─── -->
 <br />
