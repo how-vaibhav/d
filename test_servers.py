@@ -7,6 +7,9 @@ import time
 import sys
 import os
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(errors='backslashreplace')
+
 def test_django_server():
     """Test if Django server is running"""
     try:

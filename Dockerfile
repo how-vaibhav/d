@@ -34,7 +34,7 @@ COPY . .
 COPY --from=frontend-builder /app/static/css/output.css ./static/css/output.css
 
 # Collect static files
-RUN python manage.py collectstatic --no-input
+RUN python manage.py collectstatic --clear --no-input
 
 # Expose port
 EXPOSE 8000

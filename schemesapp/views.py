@@ -12,8 +12,6 @@ from django.contrib.auth.decorators import login_required,user_passes_test
 from django.conf import settings
 from django.db.models import Q
 import json, requests
-from django.db.models.signals import post_save
-from django.dispatch import receiver
 from bs4 import BeautifulSoup
 from django.views.decorators.http import require_POST
 # Create your views here.
@@ -312,10 +310,6 @@ def scheme_detail_slug(request, slug):
     return render(request, 'schemesapp/scheme_detail.html', context)
 
 
-# Keep old name as alias for any internal references
-def scheme_detail(request, pk):
-    return scheme_detail_redirect(request, pk)
-
 @login_required
 @user_passes_test(is_employee)
 def scheme_input(request):
@@ -410,22 +404,6 @@ def edit_user_details(request):
     else:
         form = User_Details_Form(instance=details)
     return render(request, 'edit_user_details.html', {'form': form})
-
-@receiver(post_save, sender=Scheme)
-def notify_users_on_new_scheme(sender, instance, created, **kwargs):
-    if created:
-        scheme = instance
-
-        for user_detail in UserDetails.objects.all():
-            eligible = scheme.is_user_eligible(user_detail)
-            message = f"New scheme '{scheme.name}' added. You are {'eligible' if eligible else 'not eligible'}."
-
-            Notification.objects.create(
-                user=user_detail.user,  # Assuming UserDetails links to User
-                message=message,
-                scheme=scheme,
-                is_read=False,
-            )
 
 def scrape_schemes_view(request):
     quotes_list = []
